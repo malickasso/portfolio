@@ -8,4 +8,4 @@ summaryEn: >-
   Penetration-testing reconnaissance: asset discovery, enumeration and
   information gathering.
 pdf: /certifications/recon/pdf.pdf
-featured: false
+featured: true
