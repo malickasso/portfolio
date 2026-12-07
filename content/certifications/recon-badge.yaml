@@ -1,4 +1,4 @@
-name: Recon
+name: Recon Badge
 issuer: PentesterLab
 date: 2026-07
 summaryFr: >-
@@ -7,5 +7,5 @@ summaryFr: >-
 summaryEn: >-
   Penetration-testing reconnaissance: asset discovery, enumeration and
   information gathering.
-pdf: /certifications/recon/pdf.pdf
+pdf: /certifications/recon-badge/pdf.pdf
 featured: true
