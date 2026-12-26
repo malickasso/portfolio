@@ -21,6 +21,7 @@ export default function Footer({ footer, nav, lang }: { footer: Dictionary["foot
           <Link href={`/${lang}/skills`} className="hover:text-fg">{nav.skills}</Link>
           <Link href={`/${lang}/services`} className="hover:text-fg">{nav.services}</Link>
           <Link href={`/${lang}/certifications`} className="hover:text-fg">{nav.certs}</Link>
+          <Link href={`/${lang}/ctf`} className="hover:text-fg">{nav.ctf}</Link>
           <Link href={`/${lang}/blog`} className="hover:text-fg">{nav.blog}</Link>
           <a href={site.cv} target="_blank" rel="noreferrer" className="hover:text-fg">CV (PDF)</a>
           <span className="flex items-center gap-4">

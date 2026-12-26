@@ -14,6 +14,7 @@ export type Dictionary = {
     services: string;
     method: string;
     certs: string;
+    ctf: string;
     blog: string;
     contact: string;
     cta: string;
@@ -89,6 +90,15 @@ export type Dictionary = {
     empty: string;
     educationTitle: string;
     education: { degree: string; school: string; period: string }[];
+  };
+  ctf: {
+    label: string;
+    title: string;
+    intro: string;
+    rank: string;
+    team: string;
+    participation: string;
+    empty: string;
   };
   blog: {
     label: string;

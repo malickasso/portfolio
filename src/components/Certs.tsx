@@ -1,8 +1,8 @@
-import { ExternalLink, FileText, GraduationCap, ShieldCheck } from "lucide-react";
+import { GraduationCap, ShieldCheck } from "lucide-react";
 import type { Locale } from "@/content";
 import type { Dictionary } from "@/content/types";
 import type { Certification } from "@/lib/content";
-import { BackLink, Reveal, SectionHeader, ViewAllLink } from "./ui";
+import { BackLink, ProofLinks, Reveal, SectionHeader, ViewAllLink } from "./ui";
 
 type Props = {
   certs: Dictionary["certs"];
@@ -54,30 +54,7 @@ export default function Certs({ certs, common, lang, items, preview }: Props) {
                   <p className="mt-3 text-sm leading-relaxed text-muted">{c.summary}</p>
                 </div>
 
-                {(c.pdf || c.credentialUrl) && (
-                  <div className="mt-6 flex flex-wrap gap-2 border-t border-line pt-5">
-                    {c.pdf && (
-                      <a
-                        href={c.pdf}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-xs font-semibold text-accent-fg transition hover:opacity-90"
-                      >
-                        <FileText className="h-3.5 w-3.5" /> {certs.pdf}
-                      </a>
-                    )}
-                    {c.credentialUrl && (
-                      <a
-                        href={c.credentialUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-xs font-medium transition hover:border-accent hover:text-accent"
-                      >
-                        <ExternalLink className="h-3.5 w-3.5" /> {certs.verify}
-                      </a>
-                    )}
-                  </div>
-                )}
+                <ProofLinks pdf={c.pdf} url={c.credentialUrl} labels={certs} />
               </article>
             </Reveal>
           ))}

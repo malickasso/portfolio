@@ -30,6 +30,7 @@ export default function Header({ lang, nav }: { lang: Locale; nav: Dictionary["n
     { href: `${home}#skills`, label: nav.skills },
     { href: `${home}#work`, label: nav.work },
     { href: `${home}#services`, label: nav.services },
+    { href: `${home}#ctf`, label: nav.ctf },
     { href: `${home}/blog`, label: nav.blog },
   ];
 

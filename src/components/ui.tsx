@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useInView } from "motion/react";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, FileText } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
@@ -120,6 +120,43 @@ export function BackLink({ href, children }: { href: string; children: ReactNode
       <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
       {children}
     </Link>
+  );
+}
+
+/** Boutons « voir le certificat » et « vérifier » au bas d'une carte. */
+export function ProofLinks({
+  pdf,
+  url,
+  labels,
+}: {
+  pdf: string | null;
+  url: string | null;
+  labels: { pdf: string; verify: string };
+}) {
+  if (!pdf && !url) return null;
+  return (
+    <div className="mt-6 flex flex-wrap gap-2 border-t border-line pt-5">
+      {pdf && (
+        <a
+          href={pdf}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-xs font-semibold text-accent-fg transition hover:opacity-90"
+        >
+          <FileText className="h-3.5 w-3.5" /> {labels.pdf}
+        </a>
+      )}
+      {url && (
+        <a
+          href={url}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-xs font-medium transition hover:border-accent hover:text-accent"
+        >
+          <ExternalLink className="h-3.5 w-3.5" /> {labels.verify}
+        </a>
+      )}
+    </div>
   );
 }
 

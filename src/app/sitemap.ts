@@ -3,7 +3,7 @@ import { locales } from "@/content";
 import { site } from "@/content/site";
 import { getPostSlugs } from "@/lib/content";
 
-const pages = ["", "/skills", "/work", "/services", "/certifications", "/blog"];
+const pages = ["", "/skills", "/work", "/services", "/certifications", "/ctf", "/blog"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const slugs = await getPostSlugs();

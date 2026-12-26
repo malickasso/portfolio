@@ -109,6 +109,44 @@ export async function getCertifications(): Promise<Certification[]> {
     .sort((a, b) => byDateDesc(a.date, b.date) || a.name.localeCompare(b.name));
 }
 
+// ---------- CTF ----------
+
+export type Ctf = {
+  slug: string;
+  name: string;
+  organizer: string;
+  dateLabel: string;
+  team: string;
+  rank: number | null;
+  rankTotal: number | null;
+  summary: string;
+  pdf: string | null;
+  credentialUrl: string | null;
+  featured: boolean;
+};
+
+export async function getCtfs(): Promise<Ctf[]> {
+  "use cache";
+  contentCache();
+  const lang = await cachedLang();
+  const entries = await reader.collections.ctf.all();
+  return entries
+    .sort((a, b) => byDateDesc(a.entry.date, b.entry.date) || a.entry.name.localeCompare(b.entry.name))
+    .map(({ slug, entry }) => ({
+      slug,
+      name: entry.name,
+      organizer: entry.organizer,
+      dateLabel: formatMonth(entry.date, lang),
+      team: entry.team,
+      rank: entry.rank,
+      rankTotal: entry.rankTotal,
+      summary: pick(lang, entry.summaryFr, entry.summaryEn),
+      pdf: entry.pdf,
+      credentialUrl: entry.credentialUrl,
+      featured: entry.featured,
+    }));
+}
+
 // ---------- Projets ----------
 
 export type Project = {

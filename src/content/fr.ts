@@ -14,6 +14,7 @@ export const fr: Dictionary = {
     services: "Services",
     method: "Méthode",
     certs: "Certifications",
+    ctf: "CTF",
     blog: "Blog",
     contact: "Contact",
     cta: "Démarrer un projet",
@@ -32,7 +33,7 @@ export const fr: Dictionary = {
   stats: [
     { value: 5, suffix: "+", label: "ans en informatique" },
     { value: 6, suffix: "", label: "certifications", source: "certifications" },
-    { value: 2, suffix: "", label: "CTF internationaux" },
+    { value: 10, suffix: "+", label: "CTF internationaux" },
     { value: 24, suffix: "h", label: "délai de réponse" },
   ],
   about: {
@@ -265,6 +266,16 @@ export const fr: Dictionary = {
       { degree: "Master Sécurité Informatique", school: "IFRI / Université d'Abomey-Calavi", period: "Depuis 2025" },
       { degree: "Licence Informatique de Gestion", school: "IUT / Université de Parakou", period: "2020 — 2023" },
     ],
+  },
+  ctf: {
+    label: "ctf player",
+    title: "Je m'entraîne en compétition.",
+    intro:
+      "Sous les pseudos 0xm4l1ck et mk_07, j'affronte des équipes du monde entier en Capture The Flag. Penser comme un attaquant m'aide à mieux vous défendre.",
+    rank: "Classement",
+    team: "Équipe",
+    participation: "Participation",
+    empty: "Aucun CTF pour le moment.",
   },
   blog: {
     label: "blog",
