@@ -5,7 +5,7 @@ import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "next-themes";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/content";
 import type { Dictionary } from "@/content/types";
 import { Logo } from "./ui";
@@ -24,6 +24,21 @@ export default function Header({ lang, nav }: { lang: Locale; nav: Dictionary["n
   const pathname = usePathname();
   const switchTo = (l: Locale) => pathname.replace(/^\/(fr|en)(?=\/|$)/, `/${l}`) || `/${l}`;
   const home = `/${lang}`;
+
+  // Next ne défile pas quand l'adresse contient déjà cette ancre : on relance le défilement.
+  const rescroll = (href: string) => {
+    const [path, id] = href.split("#");
+    if (id && pathname === path && window.location.hash === `#${id}`) {
+      document.getElementById(id)?.scrollIntoView();
+    }
+  };
+
+  // Sur mobile, l'animation de fermeture du menu interrompt le défilement : on attend sa fin.
+  const pendingHref = useRef<string | null>(null);
+  const onMenuClosed = () => {
+    if (pendingHref.current) rescroll(pendingHref.current);
+    pendingHref.current = null;
+  };
 
   const links = [
     { href: `${home}#about`, label: nav.about },
@@ -49,7 +64,7 @@ export default function Header({ lang, nav }: { lang: Locale; nav: Dictionary["n
           <ul className="flex items-center gap-6 text-sm text-muted xl:gap-8">
             {links.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="transition-colors hover:text-fg">
+                <Link href={l.href} onClick={() => rescroll(l.href)} className="transition-colors hover:text-fg">
                   {l.label}
                 </Link>
               </li>
@@ -77,6 +92,7 @@ export default function Header({ lang, nav }: { lang: Locale; nav: Dictionary["n
           </button>
           <Link
             href={`${home}#contact`}
+            onClick={() => rescroll(`${home}#contact`)}
             className="group hidden items-center gap-2 rounded-full bg-fg py-1.5 pl-5 pr-1.5 text-sm font-medium text-bg md:inline-flex"
           >
             {nav.cta}
@@ -94,7 +110,7 @@ export default function Header({ lang, nav }: { lang: Locale; nav: Dictionary["n
         </div>
       </div>
 
-      <AnimatePresence>
+      <AnimatePresence onExitComplete={onMenuClosed}>
         {open && (
           <motion.nav
             initial={{ opacity: 0, height: 0 }}
@@ -107,7 +123,10 @@ export default function Header({ lang, nav }: { lang: Locale; nav: Dictionary["n
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    onClick={() => setOpen(false)}
+                    onClick={() => {
+                      setOpen(false);
+                      pendingHref.current = l.href;
+                    }}
                     className="block py-2 font-display text-2xl font-medium"
                   >
                     {l.label}
