@@ -1,0 +1,9 @@
+name: Hackerlab 2026
+date: '2026'
+summaryFr: >-
+  CTF organisé au Bénin, joué sous le pseudo mk_07 : OSINT, malware et forensic
+  disque Windows (Prefetch, Amcache, evtx), mots de passe cassés avec hashcat.
+summaryEn: >-
+  CTF held in Benin, playing as mk_07: OSINT, malware and Windows disk forensics
+  (Prefetch, Amcache, evtx), passwords cracked with hashcat.
+featured: false

@@ -139,7 +139,7 @@ export default config({
       previewUrl: "/fr/ctf",
       schema: {
         name: fields.slug({ name: { label: "Nom du CTF", validation: { isRequired: true } } }),
-        organizer: fields.text({ label: "Organisateur", validation: { isRequired: true } }),
+        organizer: fields.text({ label: "Organisateur", description: "Optionnel." }),
         date: monthField("Date", true),
         team: fields.text({ label: "Équipe", description: "Optionnel." }),
         rank: fields.integer({

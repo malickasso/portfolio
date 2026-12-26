@@ -121,7 +121,7 @@ export const en: Dictionary = {
   work: {
     label: "work",
     title: "Work & write‑ups",
-    intro: "Labs, investigations and competitions. Client engagements are anonymised.",
+    intro: "Labs, audits and investigations. Client engagements are anonymised.",
     filters: { all: "All", web: "Web Dev", audit: "Security / Audit", network: "Network & Infra", soc: "SOC / Detection", forensic: "Forensics", ctf: "CTF" },
     explore: "Explore project",
     cta: "Your project could be the next one.",

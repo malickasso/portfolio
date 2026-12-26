@@ -58,7 +58,9 @@ export default function Ctf({ ctf, certs, common, lang, items, preview }: Props)
                     )}
                     <span className="shrink-0 font-mono text-xs text-muted">{c.dateLabel}</span>
                   </div>
-                  <p className="font-mono text-xs uppercase tracking-wider text-accent">{c.organizer}</p>
+                  {c.organizer && (
+                    <p className="font-mono text-xs uppercase tracking-wider text-accent">{c.organizer}</p>
+                  )}
                   <h3 className="mt-2 font-display text-xl font-semibold tracking-tight">{c.name}</h3>
                   {c.team && (
                     <p className="mt-1 text-sm">
